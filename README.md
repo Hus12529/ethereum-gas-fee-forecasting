@@ -85,7 +85,7 @@ flowchart LR
 
 ## Reproduce
 
-Requires Python 3.11.9 (Windows/PowerShell shown). Data is not included (size); it is re-created from the chain.
+Requires Python 3.11.9 (Windows/PowerShell shown). Data is not included (size); it is re-created from the chain. Program output is in Turkish: on a non-Turkish Windows console set `$env:PYTHONIOENCODING="utf-8"` first.
 
 ```powershell
 python -m venv .venv
