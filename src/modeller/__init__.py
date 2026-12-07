@@ -1,0 +1,1 @@
+"""Ethereum ücret tahmini modelleri."""

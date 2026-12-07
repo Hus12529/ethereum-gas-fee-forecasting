@@ -1,0 +1,44 @@
+# Gizli anahtarlar (KURALLAR §8) — asla git'e girmez
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Veri: ham ve işlenmiş veri büyük; kodla yeniden üretilir (KURALLAR §7)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# İşletim sistemi
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Model dosyaları ve büyük veri biçimleri (her yerde)
+/modeller/
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.hdf5
+*.lgb
+*.cbm
+*.safetensors
+*.parquet
+*.feather
+*.npz
+*.npy
+*.arrow
+
+# Deney çalıştırma logları (sonuçlar deneyler/kayit.csv içinde)
+deneyler/log/

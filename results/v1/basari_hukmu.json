@@ -1,0 +1,32 @@
+{
+  "donem": "test",
+  "yorum": "nihai",
+  "hibrit": "H0",
+  "ana_ufuklar": [
+    5,
+    15
+  ],
+  "pratik_esik": 0.01,
+  "ortak_ustunluk": false,
+  "pratik_ustunluk": false,
+  "acik_bilesenler": [
+    {
+      "ufuk_dk": 5,
+      "referans": "ML-saf",
+      "alt_sinir": -0.009478124488605499,
+      "delta_s": -0.0073357093132063395,
+      "gwei_farki": -0.0007068976329985112,
+      "ortak_esik_acik": true,
+      "pratik_esik_acik": true
+    },
+    {
+      "ufuk_dk": 15,
+      "referans": "ML-saf",
+      "alt_sinir": -0.004091260289562213,
+      "delta_s": -0.0005429657227331169,
+      "gwei_farki": -0.00010415725002479553,
+      "ortak_esik_acik": true,
+      "pratik_esik_acik": true
+    }
+  ]
+}

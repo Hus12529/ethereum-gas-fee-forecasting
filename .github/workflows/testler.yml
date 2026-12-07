@@ -1,0 +1,29 @@
+# Her push ve pull request'te birim testlerini ve dondurma manifestini denetler.
+# Windows kullanılır: requirements.lock.txt Windows'a özgü paketler içerir (ör. pywinpty)
+# ve proje Windows'ta geliştirildi. Veri gerekmez; testler sentetik veriyle çalışır.
+name: testler
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testler:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.9"
+          cache: pip
+          cache-dependency-path: requirements.lock.txt
+      - name: Bağımlılıkları kilit dosyasından kur
+        run: python -m pip install -r requirements.lock.txt
+      - name: Birim testleri
+        run: python -m unittest discover -s tests -t .
+      - name: Dondurma manifesti denetimi
+        run: python -m src.yeniden_uretim --config config/isleme.yaml --kuru

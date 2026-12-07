@@ -1,0 +1,14 @@
+# Doğrudan kullanılan paketler, sürümleri SABİT (KURALLAR §7.2).
+# Tüm alt bağımlılıklarıyla birlikte tam ortam: requirements.lock.txt (bağlayıcı kurulum kaynağı).
+# Python 3.11.9
+pandas==3.1.2
+numpy==2.4.6
+pyarrow==26.0.1
+requests==2.34.2
+python-dotenv==1.2.4
+PyYAML==6.0.4
+matplotlib==3.11.2
+jupyter==1.1.1
+lightgbm==4.7.0
+scikit-learn==1.9.1
+statsmodels==0.15.0

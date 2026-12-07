@@ -1,0 +1,54 @@
+# Aşama 4: LightGBM dışındaki modellerin arama listeleri ve ablasyon planı.
+# Protokol v2 §4.2 ("Ridge, ARIMA/ETS Aşama 4'te tanımlanır") ve §6 ("en çok 20 deneme;
+# arama listeleri denemeler başlamadan önce yazılır") gereği. Elle yazıldı, 2026-12-05,
+# hiçbir deneme sonucu görülmeden. Değişirse gerekçesiyle kayda geçirilir.
+seed: 42
+
+ortak:
+  hedef: base fee (gwei-MAE ile seçim; Skill = 1 − MAE/MAE_P)
+  ufuklar: [5, 15, 50]
+  takvim: haftalık pazartesi 00:00 UTC yeniden eğitim, 84 gün pencere (src/walk_forward.py)
+  secim: her model ve ufuk için ayar dönemindeki (2026-02-23 → 2026-04-20) gwei-MAE en düşük deneme
+  rapor: seçilen deneme 225 günlük doğrulamanın tamamında
+  yedek: tahmin üretilemezse ya da ≤ 0 ise persistence (protokol §8), sayılır
+
+ridge:
+  # Doğrusal karşılaştırma: ML-saf ile aynı hedef ve aynı özellik kümesi (§5, A+B+C).
+  ogrendigi: "log(y/P)"
+  tahmin: "P·exp(f)"
+  ozellikler: "§5 ana küme; takvim (saat 0–23, gün 0–6) one-hot"
+  olcekleme: "her eğitim penceresinde ortalama/standart sapma (yalnız pencereden)"
+  eksik: "eğitim penceresinin ortancasıyla doldurulur (yalnız pencereden)"
+  kayip: "karesel (Ridge); L1 değil — fark raporda belirtilir"
+  erken_durdurma: yok (son 7 gün de eğitime girer)
+  denemeler:                    # 20 deneme: alpha = logspace(-2, 5, 20), sklearn Ridge(alpha, fit_intercept=True)
+    alpha_logspace: {bas: -2, bit: 5, adet: 20}
+
+arima_ets:
+  # Tek değişkenli zaman serisi: dakika ızgarasında x_t = log P(t) (P = t − 12 sn'de bilinen son base fee).
+  # Parametreler her pazartesi 84 günlük pencerede kestirilir; hafta içinde parametreler sabit,
+  # durum her dakika yeni gözlemle güncellenir (yeniden kestirim yok). Ufuk h için h adım ileri tahmin.
+  seri: "dakikalık log P(t), t = tam dakikalar"
+  tahmin: "exp(h adımlık tahmin)"
+  denemeler:                    # 14 deneme
+    arima:                      # ARIMA(p,1,q), sabit terimsiz; (0,1,0) = persistence (kontrol amaçlı)
+      p: [0, 1, 2, 3]
+      q: [0, 1, 2]
+    ets:
+      - basit_ustel_duzeltme     # ETS(A,N,N), log ölçekte
+      - sonumlu_trend            # ETS(A,Ad,N), log ölçekte
+  notlar:
+    - "Dakikalık seride günlük mevsimsellik (1.440 periyot) ETS/SARIMA ile kestirilemeyecek kadar uzun; mevsimsel terim yok"
+    - "Kestirim hatası veren hafta/deneme persistence yedeğine düşer ve sayılır"
+
+ablasyon:
+  # Değişken grubu katkısı (yol haritası Aşama 4; protokol §5). Model: ML-saf.
+  model: ML-saf
+  ayar: "her ufuk için ML-saf'ın ana kümeyle (A+B+C) seçilen ayarı; gruplar için ayrıca ayar araması yok"
+  kumeler:
+    - {ad: A, gruplar: [A]}
+    - {ad: A+B, gruplar: [A, B]}            # = takvim ablasyonu (C çıkarılmış)
+    - {ad: A+B+C, gruplar: [A, B, C]}       # ana küme
+    - {ad: A+B+C+D, gruplar: [A, B, C, D]}  # D: log_blob_bf, blob_dol_sapma_ort25
+  donem: 225 günlük doğrulama
+  not: "ETH fiyatı veride yok; D grubuna eklenmedi (yeni veri kaynağı gerekir)"

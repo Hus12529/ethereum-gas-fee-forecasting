@@ -1,0 +1,96 @@
+{
+  "donem": "test",
+  "yorum": "nihai",
+  "hibrit": "H0",
+  "dakika_izgarasi": 80640,
+  "bas_utc": "2026-10-06T00:00:00Z",
+  "bit_utc": "2026-12-01T00:00:00Z",
+  "ana_ufuklar": [
+    5,
+    15
+  ],
+  "ufuklar": {
+    "5": {
+      "dakika": 80640,
+      "tahmin_satiri": 80640,
+      "tahmin_satiri_eksik": 0,
+      "gecerli": 80640,
+      "hedef_eksik": 0,
+      "gecmis_yok": 0,
+      "tum_yedekler": {
+        "P": 0,
+        "A": 0,
+        "M_h": 0,
+        "ML-saf": 0,
+        "H0": 0,
+        "H1": 0,
+        "LGB-log": 0,
+        "Ridge": 0,
+        "ARIMA-ETS": 0,
+        "ML-saf_A+B": 0
+      }
+    },
+    "15": {
+      "dakika": 80640,
+      "tahmin_satiri": 80640,
+      "tahmin_satiri_eksik": 0,
+      "gecerli": 80640,
+      "hedef_eksik": 0,
+      "gecmis_yok": 0,
+      "tum_yedekler": {
+        "P": 0,
+        "A": 0,
+        "M_h": 0,
+        "ML-saf": 0,
+        "H0": 0,
+        "H1": 0,
+        "LGB-log": 0,
+        "Ridge": 0,
+        "ARIMA-ETS": 0,
+        "ML-saf_A+B": 0
+      }
+    },
+    "50": {
+      "dakika": 80640,
+      "tahmin_satiri": 80640,
+      "tahmin_satiri_eksik": 0,
+      "gecerli": 80640,
+      "hedef_eksik": 0,
+      "gecmis_yok": 0,
+      "tum_yedekler": {
+        "P": 0,
+        "A": 0,
+        "M_h": 0,
+        "ML-saf": 0,
+        "H0": 0,
+        "H1": 0,
+        "LGB-log": 0,
+        "Ridge": 0,
+        "ARIMA-ETS": 0,
+        "ML-saf_A+B": 0
+      }
+    }
+  },
+  "bootstrap": {
+    "blok_dk": 1440,
+    "duyarlilik_blok_dk": [
+      2880,
+      4320
+    ],
+    "tekrar": 10000,
+    "alfa": 0.05
+  },
+  "seed": 42,
+  "yon_bandi": "1/20",
+  "tablo_satirlari": {
+    "uclu_karsilastirma": 120,
+    "bootstrap": 54,
+    "haftalik_farklar": 162,
+    "hafta_disarida": 162,
+    "yon_dogrulugu": 120,
+    "ablasyon_takvim": 12,
+    "tip": 27,
+    "aralik": 27,
+    "maliyet": 54
+  }
+}

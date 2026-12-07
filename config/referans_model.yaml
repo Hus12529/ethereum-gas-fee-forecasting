@@ -1,0 +1,10 @@
+# Sabit operasyonel referans model (yol haritası, Aşama 7 maddesi; proje sahibi onayı 2026-12-07).
+# Seçim operasyoneldir: aynı 56 günlük kilitli test hem seçimin hem de genel üstünlüğün kanıtı sayılmaz
+# (docs/cerceve_eki.md §7). Ayarlar config/secilen_ayarlar.yaml'daki dondurulmuş ML-saf seçimleriyle aynıdır.
+referans_model: ML-saf
+gerekce: "Kilitli testte 5 ve 15 dk'da en düşük MAE; hibritten basit. 50 dk'da en düşük MAE Ridge'de (yalnız bu dönemde)."
+ayarlar:
+  5: L04
+  15: L18
+  50: L08
+kaynak_sonuc: data/processed/sonuclar/asama7/uclu_karsilastirma.csv

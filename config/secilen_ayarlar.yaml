@@ -1,0 +1,43 @@
+# Aşama 4 ayar döneminde seçilen ayarlar (protokol v2 §6, §12). D2 önerisi 5 üzerine 2026-12-06'da
+# data/processed/sonuclar/asama4/secilen_ayarlar*.csv dosyalarından birebir kopyalandı (kayit ml-ayar-01,
+# arima-ets-ayar-01). Kimlikler config/ayar_lightgbm.yaml ve config/ayar_diger.yaml'dadır.
+# Aşama 7 öncesi son etiketle dondurulur. mae_gwei = ayar dönemi MAE (bilgi).
+modeller:
+  ML-saf:
+    5: {ayar: L04, mae_gwei: 0.027789924415897817}
+    15: {ayar: L18, mae_gwei: 0.04723169406262401}
+    50: {ayar: L08, mae_gwei: 0.0671833127952257}
+  H0:
+    5: {ayar: L04, mae_gwei: 0.02810086966498016}
+    15: {ayar: L08, mae_gwei: 0.0472957238219246}
+    50: {ayar: L10, mae_gwei: 0.0675471726188368}
+  H1:
+    5: {ayar: L03, mae_gwei: 0.028088040059002978}
+    15: {ayar: L08, mae_gwei: 0.0471349976187128}
+    50: {ayar: L08, mae_gwei: 0.06726758268710317}
+  LGB-log:
+    5: {ayar: L09, mae_gwei: 0.029949799094134425}
+    15: {ayar: L18, mae_gwei: 0.04676836539205109}
+    50: {ayar: L12, mae_gwei: 0.06931262790828373}
+  Ridge:
+    5: {ayar: R19, mae_gwei: 0.028945679513206847}
+    15: {ayar: R18, mae_gwei: 0.048500685554166666}
+    50: {ayar: R16, mae_gwei: 0.06855978944972718}
+  ARIMA-ETS:
+    5: {ayar: A01, mae_gwei: 0.029987122560044644}
+    15: {ayar: A12, mae_gwei: 0.05126866238193204}
+    50: {ayar: A12, mae_gwei: 0.0832144921654638}
+
+# Aşama 6 tip seçimleri (ön kayıt docs/asama6_on_kayit.md; config/ayar_tip.yaml). 2026-12-06'da
+# data/processed/sonuclar/asama6/tip_secilen.csv'den birebir kopyalandı (kayit tip-ayar-01).
+# Maliyet hesabında kullanılan tip modeli: ayar dönemi MAE'si daha düşük olan aile (üç ufukta EWMA).
+tip_modelleri:
+  tip-EWMA:
+    5: {deneme: E03, mae_gwei: 0.39765931185557096}
+    15: {deneme: E03, mae_gwei: 0.3989469616973354}
+    50: {deneme: E03, mae_gwei: 0.4020356260651128}
+  tip-LGB:
+    5: {deneme: b-L07, mae_gwei: 0.39822030497877536}
+    15: {deneme: a-L03, mae_gwei: 0.4010393080460342}
+    50: {deneme: b-L07, mae_gwei: 0.40418492245168336}
+  maliyet_tip_secimi: {5: tip-EWMA, 15: tip-EWMA, 50: tip-EWMA}

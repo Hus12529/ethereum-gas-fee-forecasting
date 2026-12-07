@@ -1,0 +1,19 @@
+gunler: ["2024-04-10", "2025-10-10", "2026-09-01"]
+kilit_siniri_utc: "2026-09-24T00:00:00Z"
+saglayicilar:
+  fee_history: ETH_RPC_URL_2
+  basliklar: ETH_RPC_URL
+blok_sayisi: 1024
+yuzdelikler: [10, 50, 90]
+rpc:
+  istek_araligi_sn:
+    ETH_RPC_URL_2: 4.0
+    ETH_RPC_URL: 0.1
+  en_cok_deneme: 6
+  ilk_bekleme_sn: 4.0
+  bekleme_carpani: 2.0
+  en_cok_bekleme_sn: 120.0
+  zaman_asimi_sn: 30.0
+cikti_klasoru: data/raw/pilot
+kontrol_klasoru: data/processed/pilot
+ikili_arama_alt_blok: 12965000

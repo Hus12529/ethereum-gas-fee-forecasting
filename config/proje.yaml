@@ -1,0 +1,8 @@
+# Proje genel ayarları (kodun içine gömülmez — KURALLAR §7.2)
+proje: ethereum-ucret-tahmini
+seed: 42
+zaman_dilimi: UTC
+ufuklar_dk: [5, 15, 50]
+bar_suresi_dk: 1
+birim_saklama: wei
+birim_gosterim: gwei

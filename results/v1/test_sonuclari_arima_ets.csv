@@ -1,0 +1,4 @@
+model,ufuk_dk,ayar,bolum,mae_gwei,mae_p_gwei,rmse_gwei,skill,satir_sayisi,olculen_satir_sayisi,gecersiz_sayisi,yedek_sayisi,hafta_sayisi,egitim_sayisi,ortalama_tur_sayisi,kestirim_hatasi_hafta,yakinsamayan_hafta
+ARIMA-ETS,5,A01,test,0.09636391013012154,0.09636391013012154,1.5722773947404847,0.0,80640,80640,0,0,9,9,,0,0
+ARIMA-ETS,15,A12,test,0.19121260369614335,0.19183024943177082,2.901568536781307,0.0032197515118550513,80640,80640,0,0,9,9,,0,1
+ARIMA-ETS,50,A12,test,0.3369148217834325,0.33891179786092507,4.941902413457496,0.005892317972099659,80640,80640,0,0,9,9,,0,1

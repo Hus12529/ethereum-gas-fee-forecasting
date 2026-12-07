@@ -1,0 +1,39 @@
+# Protokol v1 sabitleri (docs/protokol.md §7, §9–11). Kod bu değerleri gömmez (KURALLAR §7.2).
+# Değişirse protokol sürümü de değişir (KURALLAR §4.2).
+seed: 42
+bootstrap:
+  blok_dk: 1440
+  duyarlilik_blok_dk: [2880, 4320]
+  tekrar: 10000
+  alfa: 0.05
+pratik_esik: 0.01
+dm_bant_dk: 1440
+guc: 0.80
+aralik_kuantilleri: [0.1, 0.9]
+yon_bandi: "0.05"   # metin; kodda Fraction'a çevrilir
+sicrama:
+  pencere_dk: 360
+  en_az_gecerli_dk: 180
+  kat: 3
+  mutlak_artis_wei: 100000000   # 0,10 gwei
+  birlestir_dk: 10
+donemler:              # protokol §1; hedef_dakika_bas'a göre
+  veri_bas_utc: "2025-12-01T00:00:00Z"
+  dogrulama_bas_utc: "2026-02-23T00:00:00Z"
+  ayar_bit_utc: "2026-04-20T00:00:00Z"
+  test_bas_utc: "2026-10-06T00:00:00Z"
+  test_bit_utc: "2026-12-01T00:00:00Z"
+walk_forward:          # protokol §2–3
+  egitim_haftagunu: 0  # pazartesi (Python weekday), 00:00 UTC
+  pencere_gun: 84
+  erken_durdurma_gun: 7
+capa:                  # protokol §4.1
+  beta_sayisi: 4
+  en_az_gecmis_gun: 7
+ozellikler:            # protokol §5
+  c_gwei: "0.001"
+  degisim_dk: [1, 5, 30]
+  oynaklik_dk: [5, 30]
+  tip_medyan_dk: [1, 5]
+  doluluk_son_blok: 5
+  doluluk_ort_blok: 25

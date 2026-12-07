@@ -1,0 +1,10 @@
+ham_klasoru: data/raw/tam
+islenmis_klasoru: data/processed/tam
+sonuc_klasoru: data/processed/sonuclar
+tam_config: config/veri_tam.yaml
+test_baslangic_utc: "2026-10-06T00:00:00Z"
+ufuklar: [5, 15, 50]
+bilgi_gecikmesi_sn: 12
+bilgi_eski_esik_sn: 36
+mekanistik_k: [1, 5, 25, 100]
+test_acik: true

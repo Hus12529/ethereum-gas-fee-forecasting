@@ -1,0 +1,2 @@
+# Kabuk betikleri her ortamda LF satır sonuyla kalsın (CRLF, bash betiklerini bozar)
+*.sh text eol=lf

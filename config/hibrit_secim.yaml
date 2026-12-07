@@ -1,0 +1,16 @@
+# Hibrit seçimi (protokol v2 §4.2, §12). Aşama 5 başında, 2026-12-05 tarihinde kayda geçirildi.
+# Kural: doğrulamanın 225 gününde (dogrulama_tumu) 5 ve 15 dk Skill'lerinin eşit ağırlıklı ortalaması
+# yüksek olan aday; fark < 0,001 ise H0. Kaynak: data/processed/sonuclar/asama4/dogrulama_sonuclari.csv
+# (kayit.csv ml-dogrulama-01, commit d87bda7 kodu). Aşama 7'den önce git etiketiyle dondurulur.
+protokol_surumu: protokol-v2
+secilen: H0
+capa: A            # H0'ın düzeltmesiz çapası = next_base_fee (protokol §9 üçüncü referans)
+ortalama_skill_5_15:
+  H0: 0.09649024716834226   # 5 dk 0.091037, 15 dk 0.101944
+  H1: 0.09356367939357646   # 5 dk 0.091190, 15 dk 0.095937
+fark: 0.0029265677747658    # ≥ 0,001 → eşitlik değil
+esitlik_esigi: 0.001
+ayarlar:           # config/ayar_lightgbm.yaml kimlikleri (Aşama 4 ayar döneminde seçildi)
+  5: L04
+  15: L08
+  50: L10

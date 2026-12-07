@@ -1,0 +1,29 @@
+baslangic_utc: "2025-12-01T00:00:00Z"
+test_baslangic_utc: "2026-10-06T00:00:00Z"
+bitis_utc: "2026-12-01T00:00:00Z"
+saglayicilar:
+  fee_history: ETH_RPC_URL_2
+  basliklar: ETH_RPC_URL
+yuzdelikler: [10, 25, 50, 75, 90]
+blok_sayisi: 1024
+rpc:
+  istek_araligi_sn:
+    ETH_RPC_URL_2: 2.0
+    ETH_RPC_URL: 0.08
+  en_cok_deneme: 6
+  ilk_bekleme_sn: 4.0
+  bekleme_carpani: 2.0
+  en_cok_bekleme_sn: 120.0
+  zaman_asimi_sn: 30.0
+uyarlanir_hiz:
+  alt_sinir_sn: 1.0
+  ust_sinir_sn: 8.0
+  artis_carpani: 1.5
+  azalis_carpani: 0.9
+  basari_esigi: 25
+kontrol:
+  gas_orani_toleransi: 0.000000000001
+  formul_goreli_toleransi: 0.000001
+cikti_klasoru: data/raw/tam
+kontrol_klasoru: data/processed/tam
+ikili_arama_alt_blok: 15537394
