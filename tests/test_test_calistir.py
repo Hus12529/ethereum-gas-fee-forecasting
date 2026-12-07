@@ -15,7 +15,9 @@ from src.walk_forward import PROTOKOL_YOLU, wf_ayarlari_oku
 
 class OnKontrolTesti(unittest.TestCase):
     def setUp(self):
-        self.kok = Path(self.enterContext(TemporaryDirectory()))
+        # resolve(): geçici klasör kısa ad (RUNNER~1) ya da bağlantı üzerinden gelirse
+        # koşucunun çözümlenmiş yol karşılaştırmasıyla aynı biçimde olsun.
+        self.kok = Path(self.enterContext(TemporaryDirectory())).resolve()
         self.stdout = self.enterContext(redirect_stdout(io.StringIO()))
         self.config = self.kok / kosu.CONFIG
         self.config.parent.mkdir()
